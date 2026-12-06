@@ -45,7 +45,7 @@
   "integrations": {
     "hallmark": {
       "enabled": true,
-      "mode": "optional-complement",
+      "mode": "optional-opt-in",
       "externalInstall": "npx skills add nutlope/hallmark",
       "bridgeSkill": "skills/hallmark/SKILL.md"
     }

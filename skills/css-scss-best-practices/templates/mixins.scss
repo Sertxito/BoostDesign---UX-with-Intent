@@ -160,7 +160,7 @@
   }
 }
 
-/// Touch target (min 44x44px for WCAG)
+/// Ergonomic touch target recommendation (44x44px; see WCAG 2.2 AA 2.5.8 separately)
 @mixin touch-target {
   min-width: 44px;
   min-height: 44px;

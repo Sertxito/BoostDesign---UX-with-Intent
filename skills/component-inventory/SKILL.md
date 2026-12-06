@@ -10,7 +10,7 @@ Este skill te ayuda a entender y optimizar el panorama de tus componentes.
 ## Capacidades
 
 ### 1. Detección y Catalogación de Componentes
-- Descubre automáticamente todos los componentes UI
+- Identifica componentes en los archivos y directorios accesibles para el host
 - Extrae metadatos del componente (props, exports, dependencias)
 - Genera inventario de componentes
 - Rastrea ubicaciones y relaciones de componentes
@@ -92,7 +92,10 @@ Este skill te ayuda a entender y optimizar el panorama de tus componentes.
 
 ## Uso
 
+Los siguientes nombres de comandos son ejemplos de scripts que el proyecto consumidor tendría que implementar; no vienen incluidos en BoostDesign.
+
 ```bash
+# Example project-specific scripts; BoostDesign does not provide these npm commands.
 # Generate component inventory
 npm run component:inventory
 

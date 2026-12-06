@@ -14,14 +14,14 @@ Usa Hallmark para proponer una direccion visual para el hero de una landing SaaS
 Prompt:
 
 ```text
-@design-system-architect transforma esta propuesta visual en tokens semanticos y patrones reutilizables.
+@uxdesign-design-system-architect transforma esta propuesta visual en tokens semanticos y patrones reutilizables.
 ```
 
 ## Step 3: Run UX governance checks
 Prompt:
 
 ```text
-@ux-ui-expert valida accesibilidad WCAG AA, consistencia de componentes y cobertura de estados sobre esta propuesta.
+@uxdesign-ux-ui-expert revisa WCAG 2.2 AA, consistencia de componentes y cobertura de estados sobre esta propuesta.
 ```
 
 ## Completion Criteria

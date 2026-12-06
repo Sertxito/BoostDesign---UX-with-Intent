@@ -14,7 +14,7 @@ Este skill te ayuda a construir design systems escalables y mantenibles para cua
 - **W3C Design Tokens**: https://github.com/design-tokens/community-group
 - **Material Design 3**: https://m3.material.io/
 - **Shopify Polaris**: https://polaris.shopify.com/
-- **WCAG 2.1**: https://www.w3.org/WAI/WCAG21/quickref/
+- **WCAG 2.2**: https://www.w3.org/WAI/WCAG22/quickref/
 - **Figma Design System Guide**: https://www.figma.com/resource-library/what-is-a-design-system/
 
 ## Capacidades
@@ -42,7 +42,7 @@ Este skill te ayuda a construir design systems escalables y mantenibles para cua
 - Crea pautas de marca
 
 ### 4. Cumplimiento de Accesibilidad
-- Genera patrones con cumplimiento WCAG 2.1 AA
+- Propone patrones alineados con WCAG 2.2 AA; la conformidad requiere verificar la implementación
 - Crea validación de contraste de color
 - Define tamaños de touch targets
 - Genera patrones de navegación por teclado
@@ -115,7 +115,10 @@ Este skill te ayuda a construir design systems escalables y mantenibles para cua
 
 ## Uso
 
+Los siguientes comandos son ejemplos de scripts del proyecto consumidor; BoostDesign no los instala ni los implementa.
+
 ```bash
+# Example project-specific scripts; BoostDesign does not provide these npm commands.
 # Generate new design system
 npm run design-system:generate
 

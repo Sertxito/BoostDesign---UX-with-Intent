@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Standalone boost installer. No external dependencies, no runtime required.
-// Copies agents, skills, prompts and instructions to locations that GitHub Copilot / VS Code auto-discover:
+// Copies agents, skills, prompts, instructions and starter design tokens to their project locations:
 //   .github/agents/<prefix>-*.agent.md      .github/skills/<prefix>-*/SKILL.md  (+ .agents/skills/)
 //   .github/prompts/<prefix>-*.prompt.md    .github/instructions/<prefix>-*.instructions.md
 //   .github/copilot-instructions.md         (or <prefix>-global.instructions.md if the project already has one)
@@ -83,6 +83,10 @@ for (const s of skills) for (const rel of walk(s.dir)) {
   const isMd = rel.endsWith('.md');
   add(path.join(s.dir, rel), path.join(target, '.github', 'skills', pre(s.name), rel), isMd);
   if (!flag('no-agents-dir')) add(path.join(s.dir, rel), path.join(target, '.agents', 'skills', pre(s.name), rel), isMd);
+}
+const designTokens = src(path.join('docs', 'design-tokens'));
+if (designTokens) for (const rel of walk(designTokens)) {
+  add(path.join(designTokens, rel), path.join(target, 'docs', 'design-tokens', rel), rel.endsWith('.md'));
 }
 
 const ci = src('copilot-instructions.md') ?? [path.join(pkgRoot, '.github', 'copilot-instructions.md')].find(fs.existsSync);

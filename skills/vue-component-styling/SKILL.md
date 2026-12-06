@@ -527,7 +527,7 @@ const buttonClasses = computed(() => ({
 - [Documentación `<style>` Vue](https://vuejs.org/api/sfc-spec.html#style-block)
 - [Documentación Tailwind CSS](https://tailwindcss.com/docs)
 - [MDN CSS Modules](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Modules)
-- [WCAG Indicadores de Foco](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html)
+- [WCAG Indicadores de Foco](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
 - [Documentación UnoCSS](https://unocss.dev/)
 - [Documentación Windi CSS](https://windicss.org/)
 

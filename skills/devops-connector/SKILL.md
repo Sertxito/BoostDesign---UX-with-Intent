@@ -1,11 +1,11 @@
 ---
 name: 'devops-connector'
-description: 'Conecta con Azure DevOps o Jira, autentica al usuario, busca y extrae tareas/historias de usuario del backlog para procesarlas con otras skills de BoostDesign.'
+description: 'Guía el uso de un conector ya configurado para Azure DevOps o Jira y transforma tareas proporcionadas por el usuario en entradas para otras skills de BoostDesign.'
 ---
 
 # Skill: DevOps Connector
 
-Este skill permite conectar directamente con el backlog del equipo (Azure DevOps o Jira) para extraer tareas funcionales e historias de usuario sin necesidad de copiar y pegar manualmente.
+Este skill documenta el flujo para un conector Azure DevOps o Jira disponible en el host. BoostDesign no incluye cliente de API ni autenticación: sin dicho conector, el usuario puede pegar el contenido de la tarea.
 
 ## Referencias y Documentación Oficial
 
@@ -25,10 +25,10 @@ Este skill permite conectar directamente con el backlog del equipo (Azure DevOps
 ## Capacidades
 
 ### 1. Autenticación y Conexión
-- Solicita y valida el PAT o API Token del usuario
+- No solicites PAT ni API tokens en el chat
 - Configura la URL base del proyecto (organización/proyecto)
-- Verifica permisos de lectura antes de operar
-- Nunca almacena credenciales — solo se usan en sesión
+- Opera solo mediante una integración ya configurada y con permisos mínimos
+- Si la integración no existe, explica la limitación y pide el texto de la tarea
 
 ### 2. Búsqueda de Tareas
 - Busca por sprint activo, iteración o etiqueta
@@ -44,41 +44,36 @@ Este skill permite conectar directamente con el backlog del equipo (Azure DevOps
 
 ### 4. Integración con el Flujo BoostDesign
 - Devuelve el contenido en formato listo para pasar a `functional-to-ux-spec`
-- Puede encadenar automáticamente ambas skills en un solo comando
+- Puede preparar el contenido para que el usuario lo pase a `functional-to-ux-spec`
 - Registra qué tarea se procesó para trazabilidad
 
 ## Comandos de Uso
 
 ```
 # Buscar tareas UX del sprint actual
-@devops-connector busca tareas UX en el sprint actual
+Usa la skill `devops-connector` para procesar esta tarea si hay un conector configurado
 
 # Extraer una tarea específica por ID
-@devops-connector trae la tarea #12345 de Azure DevOps
+Usa la skill `devops-connector` para interpretar el contenido de la tarea #12345 que proporcionaré
 
 # Buscar historias de usuario de un área
-@devops-connector busca historias de usuario del área Pagos
+Usa la skill `devops-connector` para organizar las historias de usuario que proporcionaré del área Pagos
 
-# Encadenar con interpretación UX automáticamente
-@devops-connector trae tarea #12345 e interpreta como spec UX
+# Preparar contenido para interpretación UX
+Usa la skill `devops-connector` para preparar el texto de la tarea para una spec UX
 ```
 
 ## Flujo Paso a Paso
 
-1. **Configuración inicial** — El usuario proporciona:
-   - URL del proyecto (ej. `https://dev.azure.com/org/project`)
-   - PAT o API Token (se solicita de forma segura, no se guarda)
-2. **Búsqueda** — La skill lista las tareas según los filtros indicados
-3. **Selección** — El usuario elige la tarea a procesar
-4. **Extracción** — Se extrae el contenido completo de la tarea
-5. **Entrega** — Se pasa el texto a `functional-to-ux-spec` para generar la spec UX
+1. **Disponibilidad** — Comprueba si el host ofrece una integración autenticada con el backlog.
+2. **Sin integración** — No intentes llamadas de API; solicita al usuario el texto de la tarea.
+3. **Con integración** — Consulta solo los datos autorizados y necesarios para el objetivo.
+4. **Entrega** — Presenta el contenido recuperado para que el usuario lo pase a `functional-to-ux-spec`.
 
 ## Seguridad
 
-- Los tokens se usan únicamente durante la sesión activa
-- No se persisten credenciales en ningún archivo del proyecto
-- Se usa HTTPS para todas las llamadas a la API
-- Mínimo privilegio: solo permisos de lectura (`Work Items - Read`)
+- Nunca solicites credenciales por chat ni las guardes en archivos del proyecto.
+- La integración anfitriona es responsable del transporte seguro, HTTPS y permisos mínimos.
 
 ## Artefactos de Salida
 
@@ -89,7 +84,7 @@ Este skill permite conectar directamente con el backlog del equipo (Azure DevOps
 ## Integración con BoostDesign
 
 ```
-@devops-connector → extrae tarea → @functional-to-ux-spec → spec UX completa
+Conector configurado → obtiene tarea → el usuario pasa el contenido a `functional-to-ux-spec` → spec UX
 ```
 
 También puede usarse de forma independiente para consultar el backlog sin necesitar generar specs.

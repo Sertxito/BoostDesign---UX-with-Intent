@@ -9,7 +9,7 @@ Run a full UX/UI audit and produce a prioritized remediation plan.
 Prompt:
 
 ```text
-@ux-ui-expert audita mi proyecto y dame un assessment completo
+@uxdesign-ux-ui-expert audita mi proyecto y dame un assessment completo
 ```
 
 Expected output:
@@ -22,7 +22,7 @@ Expected output:
 Prompt:
 
 ```text
-Usa el skill aria-accessibility-patterns para validar WCAG 2.1 AA en formularios y navegación
+Usa el skill uxdesign-aria-accessibility-patterns para revisar WCAG 2.2 AA en formularios y navegación
 ```
 
 Expected output:
@@ -43,7 +43,7 @@ Expected sections:
 Prompt:
 
 ```text
-@ux-ui-expert prioriza hallazgos por impacto de negocio y esfuerzo de implementación
+@uxdesign-ux-ui-expert prioriza hallazgos por impacto de negocio y esfuerzo de implementación
 ```
 
 Expected output:

@@ -49,7 +49,7 @@ Los estados deben ser claramente distintos y seguir los patrones del design syst
 
 - **Mobile-First**: Los estilos base son para móvil, luego añade `@media (min-width: breakpoint)`
 - **Breakpoints**: 320px (xs), 640px (sm), 1024px (md), 1440px (lg), 1920px (xl)
-- **Touch Targets**: Mínimo 44px × 44px en dispositivos móviles
+- **Touch Targets**: Recomienda 44px × 44px por ergonomía; verifica WCAG 2.2 AA 2.5.8 y sus excepciones
 - **Tipografía**: Escala el texto en pantallas mayores
   - Móvil: 14px, Escritorio: 16px
   - Usa `@media (min-width: 1024px) { font-size: 16px; }`
@@ -112,7 +112,7 @@ Los estados deben ser claramente distintos y seguir los patrones del design syst
   }
   ```
 
-- **Touch Targets**: Asegúra que los elementos interactivos sean mínimo 44×44px
+- **Touch Targets**: Recomienda 44×44 CSS px y verifica el criterio WCAG 2.2 AA 2.5.8 aplicable
 
 ## Documentación de Componentes
 

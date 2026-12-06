@@ -13,7 +13,7 @@ Este skill proporciona guía definitiva para implementar **ARIA (Aplicaciones de
 - **WAI-ARIA 1.2 Specification**: https://www.w3.org/TR/wai-aria-1.2/
 - **ARIA Authoring Practices Guide (APG)**: https://www.w3.org/WAI/ARIA/apg/
 - **Using ARIA**: https://www.w3.org/WAI/ARIA/apg/practices/
-- **WCAG 2.1 Level AA**: https://www.w3.org/WAI/WCAG21/quickref/
+- **WCAG 2.2 Level AA**: https://www.w3.org/WAI/WCAG22/quickref/
 - **The Anatomy of Accessible Web Apps**: https://www.a11y-101.com/design/
 
 ## Regla ARIA #1: No Usar ARIA
@@ -561,7 +561,7 @@ test('component is accessible', async () => {
 - **WAI-ARIA 1.2**: https://www.w3.org/TR/wai-aria-1.2/
 - **ARIA APG**: https://www.w3.org/WAI/ARIA/apg/
 - **Using ARIA**: https://www.w3.org/WAI/ARIA/apg/practices/
-- **WCAG 2.1**: https://www.w3.org/WAI/WCAG21/quickref/
+- **WCAG 2.2**: https://www.w3.org/WAI/WCAG22/quickref/
 - **Inclusive Components**: https://inclusive-components.design/
 - **a11y-101**: https://www.a11y-101.com/
 

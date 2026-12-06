@@ -1,6 +1,6 @@
-# WCAG 2.1 AA — Checklist de Auditoría
+# WCAG 2.2 AA — Checklist de Auditoría
 
-> Referencia operativa para usar durante una auditoría UX/UI con la skill `@ux-audit`.  
+> Referencia operativa para usar durante una auditoría UX/UI con la skill `ux-audit`.
 > Marca cada ítem como ✅ (pasa), ❌ (falla) o ⚠️ (revisar).
 
 ---
@@ -99,7 +99,7 @@
 - [ ] `<button>` nativo (no `<div role="button">`)
 - [ ] `aria-label` si el texto visible no es suficiente
 - [ ] Estado desactivado: `disabled` o `aria-disabled`
-- [ ] Tamaño ≥ 44×44px en mobile
+- [ ] Se cumple WCAG 2.2 AA 2.5.8 para el tamaño del objetivo (incluidas las excepciones aplicables); se recomienda ≥ 44×44 CSS px por ergonomía
 
 ### Formularios
 - [ ] Cada input tiene `<label>` asociado (`for`/`id` o aria-labelledby)

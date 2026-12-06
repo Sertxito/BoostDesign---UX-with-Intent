@@ -5,7 +5,8 @@
   "type": "module",
   "bin": {
     "boost-uxdesign": "scripts/install.mjs",
-    "boost-uxdesign-scaffold": "scripts/init.mjs",
+    "boost-uxdesign-init": "scripts/install.mjs",
+    "boost-uxdesign-scaffold": "scripts/install.mjs",
     "boost-uxdesign-doctor": "scripts/doctor.mjs"
   },
   "exports": {
@@ -30,14 +31,14 @@
     "LICENSE"
   ],
   "scripts": {
-    "init": "node scripts/init.mjs",
-    "postinstall": "node scripts/postinstall.mjs",
+    "init": "node scripts/install.mjs",
     "install:hallmark": "node scripts/install-hallmark.mjs",
     "doctor": "node scripts/doctor.mjs",
+    "test": "node --test",
     "measure:coverage": "node scripts/measure-coverage.mjs",
     "coverage:gate": "node scripts/measure-coverage.mjs --min 100",
-    "validate:json": "node -e \"const fs=require('fs'); JSON.parse(fs.readFileSync('boost.json','utf8')); JSON.parse(fs.readFileSync('platform.json','utf8')); console.log('JSON metadata OK');\"",
-    "quality": "npm run validate:json",
+    "validate:json": "node -e \"const fs=require('fs'); for (const f of ['boost.json','platform.json','docs/design-tokens/palette.json','docs/design-tokens/typography.json','docs/design-tokens/tokens.json','docs/design-tokens/patterns.json']) JSON.parse(fs.readFileSync(f,'utf8')); console.log('JSON metadata and design tokens OK');\"",
+    "quality": "npm run validate:json && npm test",
     "release": "semantic-release",
     "release:dry": "semantic-release --dry-run",
     "boost:install": "node scripts/install.mjs",

@@ -5,7 +5,8 @@ description: 'Documentación de componentes estándar de la industria con Storyb
 
 # Skill de Documentación de Componentes con Storybook
 
-Este skill implementa **Storybook** - el estándar de la industria para desarrollo y documentación orientado a componentes.
+Este skill guía el uso de **Storybook** - una herramienta de desarrollo y documentación orientada a componentes.
+Este paquete ofrece orientación y ejemplos, no instala Storybook ni sus addons en el proyecto consumidor. Las comprobaciones automáticas dependen de las herramientas instaladas y configuradas en ese proyecto, y no sustituyen una auditoría completa de conformidad WCAG.
 
 ## Referencias y Fundamentos
 
@@ -210,7 +211,7 @@ A versatile button component supporting multiple variants.
 
 ## Accessibility
 
-- Touch target minimum 44x44px (WCAG 2.5.5)
+- WCAG 2.2 AA target-size criterion 2.5.8 is met, including applicable exceptions; 44x44 CSS px is recommended for ergonomics.
 - Proper ARIA labels
 - Keyboard accessible (Enter, Space)
 - Focus indicators visible
@@ -242,7 +243,7 @@ npx chromatic --auto --exit-zero-on-changes
 
 ### Auditorías de Accesibilidad (axe)
 
-Storybook ejecuta automáticamente auditorías de accesibilidad axe en cada story:
+Con el addon de accesibilidad instalado y configurado, Storybook puede ejecutar auditorías axe en cada story:
 
 ```typescript
 // Violations appear in the a11y panel

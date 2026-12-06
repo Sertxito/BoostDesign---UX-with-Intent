@@ -453,7 +453,7 @@ const StyledButton = styled.button`
 - [Documentación de Emotion](https://emotion.sh/docs/introduction)
 - [Documentación de Tailwind CSS](https://tailwindcss.com/docs)
 - [MDN CSS Modules](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Modules)
-- [WCAG Indicadores de Foco](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html)
+- [WCAG Indicadores de Foco](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
 
 ## Plantillas Disponibles
 

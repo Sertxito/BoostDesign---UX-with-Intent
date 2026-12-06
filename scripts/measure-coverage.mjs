@@ -21,7 +21,7 @@ function exists(relPath) {
   return fs.existsSync(abs(relPath));
 }
 
-function countFilesRecursive(relDir) {
+function countFilesRecursive(relDir, filter = () => true) {
   const fullDir = abs(relDir);
   if (!fs.existsSync(fullDir)) {
     return 0;
@@ -31,8 +31,8 @@ function countFilesRecursive(relDir) {
   for (const entry of fs.readdirSync(fullDir, { withFileTypes: true })) {
     const childRelPath = path.join(relDir, entry.name);
     if (entry.isDirectory()) {
-      count += countFilesRecursive(childRelPath);
-    } else {
+      count += countFilesRecursive(childRelPath, filter);
+    } else if (filter(childRelPath)) {
       count += 1;
     }
   }
@@ -49,24 +49,37 @@ function addMetric(name, ok, details) {
   metricChecks.push({ name, ok, details });
 }
 
-addMetric("agents >= 5 files", countFilesRecursive("agents") >= 5, `found ${countFilesRecursive("agents")}`);
-addMetric("instructions >= 3 files", countFilesRecursive("instructions") >= 3, `found ${countFilesRecursive("instructions")}`);
-addMetric("skills >= 13 files", countFilesRecursive("skills") >= 13, `found ${countFilesRecursive("skills")}`);
-addMetric("specs >= 3 files", countFilesRecursive("specs") >= 3, `found ${countFilesRecursive("specs")}`);
-addMetric("templates >= 5 files", countFilesRecursive("templates") >= 5, `found ${countFilesRecursive("templates")}`);
-addMetric("evals root >= 3 files", countFilesRecursive("evals") >= 9, `found ${countFilesRecursive("evals")} (including fixtures)`);
-addMetric("examples >= 2 files", countFilesRecursive("examples") >= 2, `found ${countFilesRecursive("examples")}`);
-addMetric("prompts >= 4 files", countFilesRecursive("prompts") >= 4, `found ${countFilesRecursive("prompts")}`);
-addMetric("fixtures >= 6 files", countFilesRecursive("evals/fixtures") >= 6, `found ${countFilesRecursive("evals/fixtures")}`);
+const inventories = [
+  ["agent definitions", "agents", (file) => file.endsWith(".agent.md"), 4],
+  ["topic instructions", "instructions", (file) => file.endsWith(".instructions.md"), 3],
+  ["skill definitions", "skills", (file) => path.basename(file) === "SKILL.md", 13],
+  ["specifications", "specs", (file) => file.endsWith(".md"), 3],
+  ["templates", "templates", (file) => file.endsWith(".md"), 5],
+  ["evaluation rubrics", "evals", (file) => file.endsWith(".eval.md"), 3],
+  ["examples", "examples", (file) => file.endsWith(".md"), 2],
+  ["prompts", "prompts", (file) => file.endsWith(".prompt.md"), 4],
+  ["evaluation fixtures", "evals/fixtures", () => true, 6]
+];
+
+for (const [label, directory, filter, minimum] of inventories) {
+  const count = countFilesRecursive(directory, filter);
+  addMetric(`${label} >= ${minimum}`, count >= minimum, `found ${count}`);
+}
 addMetric("traceability matrix exists", exists("docs/architecture/traceability-matrix.md"), "required for cross-domain mapping");
 addMetric("agent interaction map exists", exists("agents/AGENT-INTERACTION.md"), "required for orchestration transparency");
 
 if (exists("docs/architecture/traceability-matrix.md")) {
   const matrix = readText("docs/architecture/traceability-matrix.md");
+  const rows = matrix.split(/\r?\n/).filter((line) => /^\|[^-].*\|$/.test(line));
+  const capabilityRows = rows.slice(1);
+  const validRows = capabilityRows.length > 0 && capabilityRows.every((line) => {
+    const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+    return cells.length === 7 && cells.every(Boolean) && cells[6] === "Covered";
+  });
   addMetric(
-    "traceability status fully covered",
-    !matrix.includes("| In progress |"),
-    "all capability rows must be marked Covered"
+    "traceability rows complete",
+    validRows,
+    `${capabilityRows.length} capability rows; each needs seven populated columns and Covered status`
   );
 }
 
@@ -86,18 +99,18 @@ const report = {
 const reportPath = abs("evals/coverage-report.json");
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
-console.log("boost-uxdesign coverage report");
+console.log("boost-uxdesign artifact inventory report");
 console.log(`Target: ${target}`);
 for (const check of metricChecks) {
   const mark = check.ok ? "[pass]" : "[fail]";
   console.log(`${mark} ${check.name} (${check.details})`);
 }
-console.log(`Coverage score: ${score}% (${passed}/${total})`);
+console.log(`Artifact inventory score: ${score}% (${passed}/${total})`);
 console.log(`Report: evals/coverage-report.json`);
 
 if (score < minScore) {
-  console.error(`Coverage gate failed: score ${score}% is below threshold ${minScore}%.`);
+  console.error(`Artifact inventory gate failed: score ${score}% is below threshold ${minScore}%.`);
   process.exit(1);
 }
 
-console.log("Coverage gate passed.");
+console.log("Artifact inventory gate passed.");
