@@ -9,7 +9,7 @@ Create a complete initial token baseline for a new project.
 Prompt:
 
 ```text
-@design-system-architect crea design tokens para mi marca con soporte light/dark
+@uxdesign-design-system-architect propone design tokens para mi marca con soporte light/dark
 ```
 
 Expected output:
@@ -22,7 +22,7 @@ Expected output:
 Prompt:
 
 ```text
-@component-inventory-mapper define patrones obligatorios para una app web tipo dashboard
+@uxdesign-component-inventory-mapper define patrones obligatorios para una app web tipo dashboard
 ```
 
 Expected output:
@@ -34,7 +34,7 @@ Expected output:
 Prompt:
 
 ```text
-@ux-ui-expert verifica que los tokens cumplan WCAG AA y ajusta recomendaciones
+@uxdesign-ux-ui-expert revisa combinaciones de tokens según WCAG 2.2 AA e indica qué contrastes requieren verificación
 ```
 
 Expected output:

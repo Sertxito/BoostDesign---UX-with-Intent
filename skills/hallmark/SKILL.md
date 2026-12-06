@@ -23,11 +23,11 @@ Use this skill when you want stronger visual differentiation in hero/landing exp
 - Use Hallmark verbs (`default`, `audit`, `redesign`, `study`) to generate direction.
 
 2. Token Normalization
-- Pass visual output to `@design-system-architect`.
+- Pass visual output to `@uxdesign-design-system-architect`.
 - Extract semantic colors, typography pairings, spacing rhythm, and component rules.
 
 3. UX Governance
-- Validate with `@ux-ui-expert` and `ux-audit`.
+- Validate with `@uxdesign-ux-ui-expert` and the `ux-audit` skill.
 - Ensure WCAG AA targets, component state completeness, and consistency constraints.
 
 4. Production Handoff

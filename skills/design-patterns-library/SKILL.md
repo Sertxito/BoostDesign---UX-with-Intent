@@ -13,7 +13,7 @@ Este skill proporciona una base de **design patterns probados y testeados** de f
 - **ARIA Authoring Practices**: https://www.w3.org/WAI/ARIA/apg/patterns/
 - **Material Design System**: https://material.io/design
 - **Apple Human Interface Guidelines**: https://developer.apple.com/design/human-interface-guidelines
-- **WCAG 2.1 Guidelines**: https://www.w3.org/WAI/WCAG21/quickref/
+- **WCAG 2.2 Guidelines**: https://www.w3.org/WAI/WCAG22/quickref/
 - **WAI-ARIA 1.2**: https://www.w3.org/TR/wai-aria-1.2/
 
 ### Fuentes de Patrones Probados
@@ -289,7 +289,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
 
 #### Alerta de Live Region
 ```typescript
-// From: WCAG 2.1 & ARIA APG
+// From: WCAG 2.2 & ARIA APG
 
 interface AlertProps {
   message: string;
@@ -409,9 +409,9 @@ const mediaQueries = {
 ```typescript
 // From: WCAG 2.5.5 - Target Size (Level AAA)
 
-// ✅ Recommended: 48x48px (Material Design)
-// ✅ Minimum: 44x44px (Apple, WCAG AAA)
-// ⚠️ Minimum: 24x24px (WCAG Level AA - but larger is better)
+// ✅ Recommended: 48x48 CSS px (Material Design)
+// ✅ Ergonomic recommendation: 44x44 CSS px
+// WCAG 2.2 AA criterion 2.5.8 uses 24x24 CSS px, subject to its exceptions.
 
 const touchTargetStyles = {
   button: {
@@ -429,7 +429,7 @@ const touchTargetStyles = {
 ## Color & Contrast Patterns
 
 ```typescript
-// From: WCAG 2.1 - Color Contrast
+// From: WCAG 2.2 - Color Contrast
 
 // Level AA (Minimum)
 // - Normal text: 4.5:1 ratio
@@ -454,7 +454,7 @@ const contrastValidator = {
 ## Icon & Visual Indicators Pattern
 
 ```typescript
-// From: WCAG 2.1 - Use of Color
+// From: WCAG 2.2 - Use of Color
 
 // ✅ Do use multiple visual indicators
 export const ErrorInput = () => (
@@ -578,7 +578,7 @@ For every component implementing a pattern:
 
 - **ARIA Authoring Practices**: https://www.w3.org/WAI/ARIA/apg/patterns/
 - **Material Design Patterns**: https://material.io/design/patterns/
-- **WCAG 2.1 Guidelines**: https://www.w3.org/WAI/WCAG21/quickref/
+- **WCAG 2.2 Guidelines**: https://www.w3.org/WAI/WCAG22/quickref/
 - **Shopify Polaris Patterns**: https://polaris.shopify.com/patterns
 - **Inclusive Components**: https://inclusive-components.design/
 

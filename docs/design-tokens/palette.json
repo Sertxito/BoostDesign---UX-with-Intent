@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "project": "TechRiders",
-    "domain": "Comunidad tech educativa — Madrid",
-    "generatedBy": "@design-system-architect",
-    "lastUpdated": "2026-05-20",
-    "wcag": "2.1 AA",
+    "project": "[Nombre del proyecto]",
+    "domain": "[Dominio del producto]",
+    "generatedBy": "@uxdesign-design-system-architect",
+    "lastUpdated": "[YYYY-MM-DD]",
+    "wcag": "2.2 AA target",
     "version": "1.0.0",
-    "notes": "Paleta derivada de valores de marca: comunidad, innovación, pasión. Primary en azul tech (confianza + profesionalismo). Secondary en naranja (energía + pasión). Neutrales fríos para coherencia tech."
+    "notes": "Paleta ilustrativa, no derivada de una marca real. Verifica los pares de texto/fondo para el contexto y los temas del proyecto antes de adoptarla."
   },
 
   "brand": {
     "primary": {
-      "description": "Azul tech — confianza, profesionalismo, fiabilidad",
+      "description": "Color de marca primario de ejemplo",
       "50":  "#eff6ff",
       "100": "#dbeafe",
       "200": "#bfdbfe",
@@ -25,12 +25,12 @@
       "DEFAULT": "#2563eb",
       "contrast": {
         "onDefault": "#ffffff",
-        "ratio": "4.9:1",
+        "ratio": "5.17:1",
         "wcag": "AA ✅"
       }
     },
     "secondary": {
-      "description": "Naranja pasión — energía, dinamismo, comunidad activa",
+      "description": "Color de marca secundario de ejemplo",
       "50":  "#fff7ed",
       "100": "#ffedd5",
       "200": "#fed7aa",
@@ -44,8 +44,8 @@
       "DEFAULT": "#ea580c",
       "contrast": {
         "onDefault": "#ffffff",
-        "ratio": "3.9:1",
-        "wcag": "AA para texto grande y componentes UI ✅ — usar secondary-700 (#c2410c) para texto normal (5.5:1 ✅)"
+        "ratio": "3.56:1",
+        "wcag": "No alcanza texto normal; sirve para texto grande/UI. Usa secondary-700 (#c2410c) para texto normal (5.18:1)."
       }
     }
   },
@@ -55,30 +55,30 @@
       "DEFAULT": "#16a34a",
       "light": "#dcfce7",
       "dark": "#14532d",
-      "contrast": { "onDefault": "#ffffff", "ratio": "5.1:1", "wcag": "AA ✅" }
+      "contrast": { "onDefault": "#ffffff", "ratio": "3.30:1", "wcag": "No alcanza texto normal; verifica el uso y prefiere texto oscuro sobre success.light." }
     },
     "warning": {
       "DEFAULT": "#d97706",
       "light": "#fef3c7",
       "dark": "#78350f",
-      "contrast": { "onDefault": "#ffffff", "ratio": "3.5:1", "wcag": "AA para componentes UI ✅ — usar texto oscuro sobre fondo warning-light" }
+      "contrast": { "onDefault": "#ffffff", "ratio": "3.19:1", "wcag": "No alcanza texto normal; verifica el uso y prefiere texto oscuro sobre warning.light." }
     },
     "error": {
       "DEFAULT": "#dc2626",
       "light": "#fee2e2",
       "dark": "#7f1d1d",
-      "contrast": { "onDefault": "#ffffff", "ratio": "4.9:1", "wcag": "AA ✅" }
+      "contrast": { "onDefault": "#ffffff", "ratio": "4.83:1", "wcag": "AA para texto normal ✅" }
     },
     "info": {
       "DEFAULT": "#0284c7",
       "light": "#e0f2fe",
       "dark": "#0c4a6e",
-      "contrast": { "onDefault": "#ffffff", "ratio": "5.8:1", "wcag": "AA ✅" }
+      "contrast": { "onDefault": "#ffffff", "ratio": "4.10:1", "wcag": "No alcanza texto normal; úsalo para texto grande/UI o elige info.dark." }
     }
   },
 
   "neutral": {
-    "description": "Grises fríos — coherentes con tono tech de la marca",
+    "description": "Escala neutral de ejemplo",
     "50":  "#f8fafc",
     "100": "#f1f5f9",
     "200": "#e2e8f0",
@@ -104,14 +104,14 @@
   },
 
   "text": {
-    "description": "Tokens de texto — contraste garantizado",
-    "primary":   { "value": "#0f172a", "ratio": "19.3:1 sobre blanco", "wcag": "AAA ✅" },
-    "secondary": { "value": "#334155", "ratio": "9.1:1 sobre blanco",  "wcag": "AAA ✅" },
-    "tertiary":  { "value": "#64748b", "ratio": "4.6:1 sobre blanco",  "wcag": "AA ✅" },
-    "disabled":  { "value": "#94a3b8", "ratio": "2.5:1 sobre blanco",  "wcag": "Solo decorativo / no informacional" },
-    "inverse":   { "value": "#ffffff", "ratio": "19.3:1 sobre #0f172a","wcag": "AAA ✅" },
-    "link":      { "value": "#2563eb", "ratio": "4.9:1 sobre blanco",  "wcag": "AA ✅" },
-    "linkHover": { "value": "#1d4ed8", "ratio": "7.7:1 sobre blanco",  "wcag": "AAA ✅" }
+    "description": "Tokens de texto de ejemplo; verifica cada par sobre la superficie de uso",
+    "primary":   { "value": "#0f172a", "ratio": "17.85:1 sobre blanco", "wcag": "AAA ✅" },
+    "secondary": { "value": "#334155", "ratio": "10.35:1 sobre blanco",  "wcag": "AAA ✅" },
+    "tertiary":  { "value": "#64748b", "ratio": "4.76:1 sobre blanco",  "wcag": "AA ✅" },
+    "disabled":  { "value": "#94a3b8", "ratio": "2.56:1 sobre blanco",  "wcag": "Solo decorativo / no informacional" },
+    "inverse":   { "value": "#ffffff", "ratio": "17.85:1 sobre #0f172a","wcag": "AAA ✅" },
+    "link":      { "value": "#2563eb", "ratio": "5.17:1 sobre blanco",  "wcag": "AA ✅" },
+    "linkHover": { "value": "#1d4ed8", "ratio": "6.70:1 sobre blanco",  "wcag": "AA ✅" }
   },
 
   "darkMode": {

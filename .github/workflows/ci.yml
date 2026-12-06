@@ -30,7 +30,10 @@ jobs:
       - name: Run coverage gate
         run: npm run coverage:gate
 
-  lint:
+      - name: Check package contents
+        run: npm pack --dry-run
+
+  advisory-lint:
     runs-on: ubuntu-latest
 
     steps:
@@ -43,7 +46,7 @@ jobs:
           config_file: .markdownlint.json
         continue-on-error: true
 
-  security:
+  advisory-security:
     runs-on: ubuntu-latest
 
     steps:

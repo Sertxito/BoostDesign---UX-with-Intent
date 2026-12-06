@@ -9,7 +9,7 @@ Este skill convierte cualquier requerimiento funcional — ya sea una historia d
 
 ## Referencias y Estándares
 
-- **WCAG 2.1 AA**: https://www.w3.org/WAI/WCAG21/quickref/
+- **WCAG 2.2 AA**: https://www.w3.org/WAI/WCAG22/quickref/
 - **WAI-ARIA 1.2**: https://www.w3.org/TR/wai-aria-1.2/
 - **Nielsen Norman Group — User Stories for UX**: https://www.nngroup.com/
 - **Material Design 3 — Patterns**: https://m3.material.io/patterns
@@ -60,7 +60,7 @@ Este skill convierte cualquier requerimiento funcional — ya sea una historia d
 - Navegación por teclado (Tab, Enter, Escape, flechas)
 - Semántica de tabla, formulario y controles interactivos
 - Estados con color + icono + texto (nunca solo color)
-- Touch targets mínimos (44×44px mobile)
+- Objetivos táctiles recomendados (44×44 CSS px); contrasta el requisito normativo WCAG 2.2 AA 2.5.8 y sus excepciones
 
 ### 8. Criterios de Aceptación UX
 - Criterios testeables y observables (no subjetivos)
@@ -128,7 +128,7 @@ Este skill convierte cualquier requerimiento funcional — ya sea una historia d
 - [ ] Roles ARIA definidos para [componentes clave]
 - [ ] Navegación por teclado: Tab / Enter / Escape / flechas
 - [ ] Estados nunca solo por color
-- [ ] Touch targets ≥ 44×44px
+- [ ] WCAG 2.2 AA 2.5.8 se cumple con las excepciones aplicables; 44×44 CSS px se recomienda por ergonomía
 - [ ] Labels asociados a todos los inputs
 
 ## H) Criterios de Aceptación UX

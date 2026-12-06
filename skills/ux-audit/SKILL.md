@@ -9,7 +9,7 @@ Este skill te ayuda a evaluar y mejorar la calidad UX/UI de tu aplicación.
 
 ## Áreas de Auditoría
 
-### 1. Accesibilidad (WCAG 2.1)
+### 1. Accesibilidad (WCAG 2.2)
 
 **Verificaciones de Cumplimiento Nivel AA:**
 - Ratios de contraste de color (4.5:1 para texto normal, 3:1 para texto grande)
@@ -19,7 +19,7 @@ Este skill te ayuda a evaluar y mejorar la calidad UX/UI de tu aplicación.
 - Corrección de etiquetas y roles ARIA
 - Asociaciones de etiquetas de formulario
 - Claridad de mensajes de error
-- Tamaños de touch targets (mínimo 44x44px)
+- Tamaño de objetivos de puntero según WCAG 2.2 AA 2.5.8 y sus excepciones; 44×44 CSS px recomendado por ergonomía
 - Efectos de movimiento y animación
 - Atributos de idioma
 
@@ -254,9 +254,12 @@ Este skill te ayuda a evaluar y mejorar la calidad UX/UI de tu aplicación.
 
 ## Integración
 
+Los comandos de esta sección son ejemplos de automatizaciones del proyecto consumidor; no están incluidos en BoostDesign.
+
 ### Auditoría Continua
 
 ```bash
+# Example project-specific scripts; BoostDesign does not provide these npm commands.
 # Run audit in CI/CD
 npm run audit:ux-ui
 

@@ -5,6 +5,8 @@ description: 'Genera informes visuales usando capturas de pantalla y Playwright.
 
 # Skill de Reporter de Capturas de Pantalla
 
+Este skill es una guía. Playwright, sus navegadores y los scripts `npm run` de los ejemplos deben instalarse y configurarse por separado en el proyecto consumidor.
+
 Este skill te ayuda a documentar y visualizar tu UI a través de capturas de pantalla e informes visuales.
 
 ## Capacidades
@@ -207,6 +209,7 @@ await page.screenshot({
 
 ```yaml
 # .github/workflows/screenshots.yml
+# Example workflow; the commands and dependencies below are project-specific.
 name: Generate Screenshots
 on: [push]
 
@@ -228,6 +231,7 @@ jobs:
 ### Documentation Site
 
 ```bash
+# Project-specific commands; not provided by BoostDesign.
 # Generate automated documentation
 npm run docs:generate
 
@@ -255,6 +259,7 @@ npm run docs:serve
 
 ### Visual Diff
 ```bash
+# Project-specific command; not provided by BoostDesign.
 npm run screenshots:diff baseline/button.png current/button.png
 ```
 

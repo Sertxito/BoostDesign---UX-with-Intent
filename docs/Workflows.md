@@ -5,7 +5,7 @@ Comandos rápidos para tareas comunes de UX/UI.
 ## 🎯 Auditoría de Proyecto
 
 ```text
-@ux-ui-expert audita mi proyecto y dame un assessment completo
+@uxdesign-ux-ui-expert audita mi proyecto y dame un assessment completo
 ```
 
 Resultado: Nivel de madurez, tokens faltantes, problemas de consistencia, brechas de accesibilidad.
@@ -13,7 +13,7 @@ Resultado: Nivel de madurez, tokens faltantes, problemas de consistencia, brecha
 ## 🎨 Design System
 
 ```text
-@design-system-architect crea design tokens para mi marca
+@uxdesign-design-system-architect crea design tokens para mi marca
 - Colores primarios y secundarios
 - Escala tipográfica
 - Sistema de espaciado (8px grid)
@@ -27,7 +27,7 @@ Resultado: Paleta de colores, variables CSS, temas, documentación.
 ## 🗂️ Catálogo de Componentes
 
 ```text
-@component-inventory-mapper cataloga todos mis componentes y encuentra duplicados
+@uxdesign-component-inventory-mapper cataloga los componentes accesibles y encuentra duplicados
 ```
 
 Resultado: Lista de componentes, duplicados identificados, plan de consolidación.
@@ -37,10 +37,10 @@ Resultado: Lista de componentes, duplicados identificados, plan de consolidació
 ## 🎨 Integración Figma
 
 ```text
-@figma-design-auditor extrae design tokens de mi archivo Figma
+@uxdesign-figma-design-auditor revisa la exportación de tokens de mi archivo Figma
 ```
 
-Prerequisito: ID del archivo Figma + Personal Access Token.
+Prerequisito: una integración Figma configurada en el host o una exportación proporcionada por el usuario. No pegues tokens de acceso en el chat; el paquete no incluye un cliente de API.
 
 Resultado: Tokens de color, tipografía, espaciado en CSS.
 
@@ -48,22 +48,22 @@ Resultado: Tokens de color, tipografía, espaciado en CSS.
 
 ## 📚 Storybook
 
-Usa el skill `storybook-component-documentation` para documentar interactivamente:
+Usa el skill `uxdesign-storybook-component-documentation` para documentar interactivamente:
 
 ```text
 Show me how to set up Storybook with accessibility addon (a11y)
 ```
 
-Resultado: Instalación, configuración, stories de componentes con validación WCAG automática.
+Resultado: Guía para instalar y configurar Storybook y crear stories. Las comprobaciones automatizadas requieren instalar y configurar el addon correspondiente en el proyecto; no equivalen a una certificación WCAG.
 
 ---
 
 ## ♿ Accesibilidad WCAG
 
 ```text
-Usa el skill aria-accessibility-patterns para auditar cumplimiento WCAG 2.1 AA
+Usa el skill uxdesign-aria-accessibility-patterns para revisar WCAG 2.2 AA
 - Contraste de color: 4.5:1 mínimo
-- Touch targets: 44×44px mínimo
+- Objetivos táctiles: 44×44px recomendados; verifica además WCAG 2.2 AA 2.5.8 y sus excepciones
 - Navegación por teclado: Tab, Enter, Escape
 - ARIA roles, estados, propiedades
 ```
@@ -77,13 +77,13 @@ Resultado: Reporte de cumplimiento, recomendaciones prioritarias.
 ### Con Azure DevOps o Jira (conexión directa)
 
 ```text
-@devops-connector busca tareas UX en el sprint actual
+Usa la skill `devops-connector` para procesar esta tarea que proporcionaré
 ```
 
-La skill solicita autenticación (PAT), lista tareas y devuelve el contenido. Después:
+La consulta directa requiere un conector configurado en el host. No compartas PAT/API tokens en el chat. Sin conector, pega el texto de la tarea:
 
 ```text
-@functional-to-ux-spec interpreta tarea #12345
+Usa la skill `functional-to-ux-spec` para interpretar el texto de la tarea
 ```
 
 Resultado: Especificación UX completa (intención, flujo, wireframe, microcopy, estados, accesibilidad, criterios de aceptación).
@@ -91,7 +91,7 @@ Resultado: Especificación UX completa (intención, flujo, wireframe, microcopy,
 ### Sin conexión (copy-paste)
 
 ```text
-@functional-to-ux-spec interpreta este requerimiento:
+Usa la skill `functional-to-ux-spec` para interpretar este requerimiento:
 "Como cliente quiero..."
 ```
 

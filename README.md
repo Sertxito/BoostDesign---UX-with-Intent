@@ -2,13 +2,13 @@
 
 [![npm version](https://img.shields.io/npm/v/boost-uxdesign.svg)](https://www.npmjs.com/package/boost-uxdesign)
 
-**BoostDesign** es un sistema profesional de UX/UI que amplifica GitHub Copilot con **4 agentes**, **3 instrucciones contextuales**, **13 skills core** y **1 complemento opcional de exploración visual (Hallmark Bridge)**.
+**BoostDesign** es un kit de UX/UI para GitHub Copilot con **4 agentes**, **3 instrucciones contextuales**, **13 skills core** y **1 complemento opcional de exploración visual (Hallmark Bridge)**.
 
 Todo respaldado por estándares **W3C**, **WCAG**, **Material Design 3** y mejores prácticas de la industria.
 
 ## Instalacion
 
-Este boost es **autocontenido**: no necesita runtime, plugin ni servidor MCP. Un solo comando copia sus activos a las rutas donde GitHub Copilot / VS Code los descubren automaticamente.
+El instalador no requiere un servicio ni un servidor MCP; requiere Node.js 20 o superior. Un solo comando instala los agentes, skills, prompts, instrucciones y archivos iniciales de design tokens en las rutas de descubrimiento de Copilot.
 
 ```bash
 # Desde la raiz de TU proyecto
@@ -20,17 +20,20 @@ npx boost-uxdesign
 | Activo | Se instala en |
 |---|---|
 | Agentes | `.github/agents/*.agent.md` |
-| Skills | `.github/skills/<nombre>/SKILL.md` y `.agents/skills/<nombre>/SKILL.md` |
+| Skills | `.github/skills/uxdesign-<nombre>/SKILL.md` y `.agents/skills/uxdesign-<nombre>/SKILL.md` |
 | Prompts | `.github/prompts/*.prompt.md` |
 | Instrucciones | `.github/instructions/*.instructions.md` |
 | Instrucciones globales | `.github/copilot-instructions.md` (solo si el proyecto no tiene) |
+| Design tokens de inicio | `docs/design-tokens/*` (sin sobrescribir los existentes) |
 
 Opciones: `--target <dir>`, `--force` (sobrescribir), `--dry-run`, `--no-agents-dir` (omite `.agents/skills`), `--check` (verifica la instalacion), `--uninstall`.
 Nunca se sobrescriben archivos existentes sin `--force`, asi que varios boosts conviven en el mismo proyecto.
 
-**Verifica:** ejecuta `npx boost-uxdesign --check`, recarga VS Code (`Developer: Reload Window`) y escribe `@` en Copilot Chat (agentes), `/` (prompts) y abre el selector de skills.
+**Verifica:** ejecuta `npx boost-uxdesign --check` y `npx boost-uxdesign-doctor`, recarga VS Code (`Developer: Reload Window`) y llama a `@uxdesign-ux-ui-expert`. Los nombres de los agentes y skills instalados llevan el prefijo `uxdesign-`.
 
-Extras: `npx boost-uxdesign-doctor` valida la instalacion y el complemento opcional Hallmark (para omitir su instalacion automatica define `BOOST_SKIP_HALLMARK=1`).
+Hallmark es opt-in y no se instala durante `npm install`. Para añadir el motor externo, ejecuta explícitamente `npx skills add nutlope/hallmark`; el bridge de instrucciones viene incluido.
+
+Los skills describen métodos y ejemplos. Las integraciones con Figma, Azure DevOps/Jira o captura de pantalla requieren herramientas externas configuradas; el paquete no las instala ni debe pedir credenciales pegadas en el chat.
 
 ### Para contribuir
 
@@ -63,31 +66,30 @@ npm run coverage:gate
 
 ## 🎯 Los 4 Agentes
 
-### @ux-ui-expert
+### @uxdesign-ux-ui-expert
 
 **Orquestador maestro** - Tu punto de entrada  
 Audita proyectos, crea estrategias, mapea componentes.
 
-### @design-system-architect
+### @uxdesign-design-system-architect
 
 **Arquitecto de Design System**  
 Crea tokens, paletas, escalas tipográficas, temas.
 
-### @figma-design-auditor
+### @uxdesign-figma-design-auditor
 
-**Especialista en integración Figma**  
-Extrae design tokens, mapea componentes, sincroniza.
+**Auditor de artefactos Figma** — Analiza una exportación o integración Figma disponible, mapea componentes y propone cambios de tokens; no sincroniza por sí solo.
 
-### @component-inventory-mapper
+### @uxdesign-component-inventory-mapper
 
 **Analizador de componentes**  
 Cataloga, encuentra duplicados, recomienda consolidación.
 
 ---
 
-## 📋 Las 3 Instrucciones (Automáticas)
+## 📋 Las 3 Instrucciones Contextuales
 
-Se aplican **automáticamente** mientras programas:
+Se instalan como instrucciones contextuales para los archivos indicados; su aplicación depende de las reglas de descubrimiento del host:
 
 1. **ux-ui-best-practices** - Accesibilidad, diseño responsivo, HTML semántico
 2. **design-consistency** - Design tokens, componentes, modo oscuro
@@ -98,7 +100,7 @@ Se aplican **automáticamente** mientras programas:
 ## 🛠️ Los 13 Skills
 
 **Design System:**
-- `figma-integration` - Sincronización con Figma
+- `figma-integration` - Guía de revisión de exportaciones e integración disponible de Figma
 - `design-system-generator` - Generador de sistemas de diseño
 - `design-patterns-library` - Más de 50 patrones probados
 
@@ -117,15 +119,14 @@ Se aplican **automáticamente** mientras programas:
 - `css-scss-best-practices` - Fundamentos y arquitectura de CSS/SCSS
 
 **Integración con Backlog:**
-- `devops-connector` - Conecta con Azure DevOps/Jira, autentica y extrae tareas/historias de usuario
+- `devops-connector` - Guía el flujo con Azure DevOps/Jira cuando hay un conector configurado; si no, usa texto proporcionado por el usuario
 - `functional-to-ux-spec` - Transforma tareas funcionales en especificaciones UX/UI BoostDesign
 
 ## 🧩 Complemento Opcional
 
 - `hallmark` (bridge) - Integra generación/rediseño visual de Hallmark con validación UX de BoostDesign.
-- Instalación automática al instalar este paquete (postinstall) y durante `boost-uxdesign-init`.
-- Instalación manual del motor Hallmark: `npx skills add nutlope/hallmark`
-- Para omitir instalación automática global: define `BOOST_SKIP_HALLMARK=1`.
+- El bridge de instrucciones se incluye, pero el motor externo Hallmark no se instala automáticamente.
+- Instalación explícita del motor Hallmark: `npx skills add nutlope/hallmark`
 - Recomendado para: exploración visual de hero/landing antes de normalizar tokens y validar accesibilidad.
 
 ---
@@ -133,7 +134,7 @@ Se aplican **automáticamente** mientras programas:
 ## ✅ Principios Fundamentales
 
 1. **Design Tokens Primero** - Todo debe derivar de tokens, evita valores hardcodeados
-2. **WCAG AA Mínimo** - Contraste mínimo de 4.5:1, touch targets de 44×44px, navegación por teclado
+2. **WCAG 2.2 AA como base** - Aplica los criterios normativos correspondientes; se recomiendan touch targets de 44×44px por ergonomía
 3. **Responsivo por Defecto** - Diseño mobile-first con mejora progresiva
 4. **Todos los Estados** - Considera todos los estados: defecto, hover, foco, activo, deshabilitado, error, cargando
 5. **Soporte de Temas** - Implementación nativa de modo claro/oscuro
@@ -144,9 +145,9 @@ Se aplican **automáticamente** mientras programas:
 
 ## 📖 Próximos Pasos
 
-1. **[Personaliza tu proyecto](.github/copilot-instructions.md)** — Rellena `copilot-instructions.md` (5 min)
+1. **[Personaliza tu proyecto](.github/copilot-instructions.md)** — Rellena `copilot-instructions.md`
    - Figma principal o dominio del proyecto
-   - Las especificaciones se generan automáticamente en `docs/design-tokens/`
+   - Usa los archivos de `docs/design-tokens/` como baseline editable; los agentes proponen actualizaciones, no sincronizan automáticamente
 2. **[Elige un Workflow](docs/Workflows.md)** — Auditoría, design system, componentes, etc.
 3. **[Consulta Referencias](docs/References.md)** — Enlaces a estándares W3C, WCAG y más
 
@@ -155,7 +156,7 @@ Se aplican **automáticamente** mientras programas:
 ## 🎓 Recursos Oficiales
 
 - **[W3C Design Tokens](https://www.w3.org/community/design-tokens/)**
-- **[WCAG 2.1](https://www.w3.org/WAI/WCAG21/quickref/)**
+- **[WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/)**
 - **[WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/)**
 - **[Material Design 3](https://m3.material.io/)**
 - **[React Styling](https://react.dev/learn/styling)**
@@ -169,26 +170,26 @@ Se aplican **automáticamente** mientras programas:
 
 ```bash
 # Auditar proyecto
-@ux-ui-expert audita mi proyecto
+@uxdesign-ux-ui-expert audita mi proyecto
 
 # Crear design system
-@design-system-architect crea design tokens con colores de marca
+@uxdesign-design-system-architect crea design tokens con colores de marca
 
 # Mapear componentes
-@component-inventory-mapper cataloga mis componentes y encuentra duplicados
+@uxdesign-component-inventory-mapper cataloga mis componentes y encuentra duplicados
 
 # Integrar Figma
-@figma-design-auditor extrae design tokens de mi archivo Figma
+@uxdesign-figma-design-auditor revisa los design tokens exportados de mi archivo Figma
 
 # Mostrar patrón accesible
-@ux-ui-expert muéstrame un botón accesible con patrones WCAG
+@uxdesign-ux-ui-expert muéstrame un patrón accesible con criterios WCAG
 
 # Desde Azure DevOps: leer tarea y generar spec UX
-@devops-connector busca tareas UX en el sprint actual
-@functional-to-ux-spec interpreta tarea #12345
+Usa la skill `devops-connector` para procesar texto de una tarea que proporcionaré
+Usa la skill `functional-to-ux-spec` para interpretar este requerimiento
 
 # Sin DevOps: copy-paste de requerimiento funcional
-@functional-to-ux-spec interpreta este requerimiento:
+Usa la skill `functional-to-ux-spec` para interpretar este requerimiento:
 "Como cliente quiero ver mis pagos recurrentes..."
 
 # Estilado React

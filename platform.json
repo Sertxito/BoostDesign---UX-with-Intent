@@ -1,7 +1,7 @@
 {
   "name": "BoostDesign UX with Intent",
   "tagline": "UX/UI platform for design systems, accessibility, and component governance with GitHub Copilot",
-  "version": "1.0.0",
+  "schemaVersion": "1.0",
   "agents": [
     {
       "id": "ux-ui-expert",
@@ -28,10 +28,10 @@
     {
       "id": "figma-design-auditor",
       "name": "Figma Design Auditor",
-      "description": "Extracts and validates UX/UI artifacts from Figma",
+      "description": "Reviews Figma exports or available integrations and proposes UX/UI artifact updates",
       "file": "agents/figma-design-auditor.agent.md",
       "useCases": [
-        "Sync design tokens from Figma",
+        "Review exported design tokens from Figma",
         "Audit Figma components against standards",
         "Detect drift between Figma and implementation"
       ]
@@ -131,7 +131,8 @@
       "id": "hallmark",
       "name": "Hallmark Bridge",
       "description": "Optional bridge for integrating Hallmark visual generation with BoostDesign UX governance",
-      "path": "skills/hallmark/SKILL.md"
+      "path": "skills/hallmark/SKILL.md",
+      "optional": true
     }
   ],
   "docs": [
@@ -151,9 +152,9 @@
   "quickStart": {
     "step1": "Install package: npm install boost-uxdesign",
     "step2": "Open VS Code in your project",
-    "step3": "Initialize artifacts: npx boost-uxdesign-init",
+    "step3": "Install BoostDesign assets: npx boost-uxdesign",
     "step4": "Validate setup: npx boost-uxdesign-doctor",
-    "step5": "Open Copilot Chat and call @ux-ui-expert",
+    "step5": "Open Copilot Chat and call @uxdesign-ux-ui-expert",
     "step6": "Run a first audit and create your design-token baseline"
   }
 }

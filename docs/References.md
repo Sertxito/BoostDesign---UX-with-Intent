@@ -41,9 +41,9 @@ Todas las recomendaciones de BoostDesign están respaldadas por estándares ofic
 
 ## ♿ Estándares de Accesibilidad
 
-### WCAG 2.1 Nivel AA
+### WCAG 2.2 Nivel AA
 
-**Especificación Oficial**: <https://www.w3.org/WAI/WCAG21/quickref/>
+**Especificación Oficial**: <https://www.w3.org/WAI/WCAG22/quickref/>
 
 - Contraste mínimo de color 4.5:1
 - Soporte de navegación por teclado
@@ -52,9 +52,9 @@ Todas las recomendaciones de BoostDesign están respaldadas por estándares ofic
 
 **Requisitos BoostDesign:**
 
-- Todos los diseños cumplen WCAG AA (mínimo)
-- WCAG AAA recomendado para rutas críticas
-- Contraste de color verificado
+- Las recomendaciones se contrastan con WCAG 2.2 AA; no se declara conformidad sin evaluar la implementación completa
+- WCAG AAA puede ser una meta adicional para rutas críticas
+- Verifica el contraste de cada par de colores y estado
 - Enfoque keyboard-first
 
 ### WAI-ARIA 1.2
@@ -494,7 +494,7 @@ Design systems del mundo real que siguen estos patrones:
 **Referencias BoostDesign Actualizadas A:**
 
 - W3C Design Tokens: 2024
-- WCAG 2.1: Publicado 2018 (AAA recomendado)
+- WCAG 2.2: publicado en 2023
 - Material Design 3: 2021
 - Docs React: 2024
 - Vue 3: 2022
@@ -509,7 +509,7 @@ Design systems del mundo real que siguen estos patrones:
 | Tema | Enlace |
 |------|--------|
 | **Design Tokens** | <https://www.w3.org/community/design-tokens/> |
-| **WCAG 2.1** | <https://www.w3.org/WAI/WCAG21/quickref/> |
+| **WCAG 2.2** | <https://www.w3.org/WAI/WCAG22/quickref/> |
 | **ARIA 1.2** | <https://www.w3.org/TR/wai-aria-1.2/> |
 | **Material Design 3** | <https://m3.material.io/> |
 | **React Styling** | <https://react.dev/learn/styling> |

@@ -1,52 +1,52 @@
 {
-  "generatedAt": "2026-08-07T12:46:44.536Z",
+  "generatedAt": "2026-12-06T15:13:06.009Z",
   "threshold": 100,
   "score": 100,
   "passed": 12,
   "total": 12,
   "checks": [
     {
-      "name": "agents >= 5 files",
-      "ok": true,
-      "details": "found 5"
-    },
-    {
-      "name": "instructions >= 3 files",
-      "ok": true,
-      "details": "found 3"
-    },
-    {
-      "name": "skills >= 13 files",
-      "ok": true,
-      "details": "found 31"
-    },
-    {
-      "name": "specs >= 3 files",
+      "name": "agent definitions >= 4",
       "ok": true,
       "details": "found 4"
     },
     {
-      "name": "templates >= 5 files",
-      "ok": true,
-      "details": "found 6"
-    },
-    {
-      "name": "evals root >= 3 files",
-      "ok": true,
-      "details": "found 15 (including fixtures)"
-    },
-    {
-      "name": "examples >= 2 files",
+      "name": "topic instructions >= 3",
       "ok": true,
       "details": "found 3"
     },
     {
-      "name": "prompts >= 4 files",
+      "name": "skill definitions >= 13",
+      "ok": true,
+      "details": "found 14"
+    },
+    {
+      "name": "specifications >= 3",
+      "ok": true,
+      "details": "found 4"
+    },
+    {
+      "name": "templates >= 5",
       "ok": true,
       "details": "found 6"
     },
     {
-      "name": "fixtures >= 6 files",
+      "name": "evaluation rubrics >= 3",
+      "ok": true,
+      "details": "found 4"
+    },
+    {
+      "name": "examples >= 2",
+      "ok": true,
+      "details": "found 3"
+    },
+    {
+      "name": "prompts >= 4",
+      "ok": true,
+      "details": "found 6"
+    },
+    {
+      "name": "evaluation fixtures >= 6",
       "ok": true,
       "details": "found 10"
     },
@@ -61,9 +61,9 @@
       "details": "required for orchestration transparency"
     },
     {
-      "name": "traceability status fully covered",
+      "name": "traceability rows complete",
       "ok": true,
-      "details": "all capability rows must be marked Covered"
+      "details": "5 capability rows; each needs seven populated columns and Covered status"
     }
   ]
 }

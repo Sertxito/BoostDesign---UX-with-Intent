@@ -6,7 +6,8 @@ Use this checklist before publishing a new version.
 
 - [ ] `npm run quality` passes.
 - [ ] `npm run doctor` passes.
-- [ ] `npm run coverage:gate` passes at 100%.
+- [ ] `npm run coverage:gate` passes at 100% artifact-inventory score.
+- [ ] `npm pack --dry-run` passes.
 
 ## Artifact Coverage
 
@@ -22,6 +23,6 @@ Use this checklist before publishing a new version.
 
 ## Validation Evidence
 
-- [ ] `evals/coverage-report.json` generated from the current revision.
-- [ ] Coverage report score is 100%.
-- [ ] Dry-run package check is green (`npm pack --dry-run`).
+- [ ] `evals/coverage-report.json` regenerated from the current revision.
+- [ ] Review the report as artifact inventory, not as evidence of behavioral evaluation.
+- [ ] Manual evaluation rubrics and fixtures have been reviewed where relevant.

@@ -20,7 +20,7 @@ Si tienes poco tiempo, rellena SOLO esto y listo:
 
 ## 🟦 ESPECIFICACIONES UX/UI
 
-Estas especificaciones se encuentran en `docs/design-tokens/` y se generan/actualizan automáticamente con los agentes.
+Estas especificaciones se encuentran en `docs/design-tokens/`. Los agentes pueden proponer cambios, pero no sincronizan archivos de forma automática.
 
 ### 1) Paleta de Marca
 **Archivo:** [`docs/design-tokens/palette.json`](../docs/design-tokens/palette.json)
@@ -28,9 +28,9 @@ Estas especificaciones se encuentran en `docs/design-tokens/` y se generan/actua
 **¿Qué rellenar?** Colores primarios, secundarios, de éxito, error, warning, y grises neutrales.
 
 **Opciones:**
-- ✅ **Tienes Figma:** Proporciona el enlace arriba. `@figma-design-auditor` extrae automáticamente.
+- ✅ **Tienes Figma:** Proporciona un enlace o una exportación. `@uxdesign-figma-design-auditor` analiza los datos accesibles; la extracción automática requiere una integración configurada.
 - ✅ **No tienes Figma:** Pide en el chat:
-  - `@design-system-architect crea una paleta de marca para [dominio: fintech/ecommerce/salud/etc.]`
+  - `@uxdesign-design-system-architect crea una paleta de marca para [dominio: fintech/ecommerce/salud/etc.]`
   - El agente genera `palette.json` listo para usar.
 
 ---
@@ -41,9 +41,9 @@ Estas especificaciones se encuentran en `docs/design-tokens/` y se generan/actua
 **¿Qué rellenar?** Familias de fuente (heading, body, caption), pesos (regular, bold) y tamaños.
 
 **Opciones:**
-- ✅ **Tienes Figma:** Se extrae automáticamente.
+- ✅ **Tienes Figma:** Proporciona una exportación o usa una integración configurada en el host.
 - ✅ **No tienes Figma:** Pide:
-  - `@design-system-architect genera escala tipográfica para [dominio]`
+  - `@uxdesign-design-system-architect genera escala tipográfica para [dominio]`
   - Resultado: `typography.json` con familias, pesos y tamaños recomendados.
 
 ---
@@ -54,9 +54,9 @@ Estas especificaciones se encuentran en `docs/design-tokens/` y se generan/actua
 **¿Qué rellenar?** Sistema de espaciado (4px/8px/16px/...), border-radius y sombras.
 
 **Opciones:**
-- ✅ **Tienes Figma:** Se extrae automáticamente.
+- ✅ **Tienes Figma:** Proporciona una exportación o usa una integración configurada en el host.
 - ✅ **No tienes Figma:** Pide:
-  - `@design-system-architect genera tokens de espaciado y componentes`
+  - `@uxdesign-design-system-architect genera tokens de espaciado y componentes`
   - Resultado: `tokens.json` con escala estándar lista.
 
 ---
@@ -67,9 +67,9 @@ Estas especificaciones se encuentran en `docs/design-tokens/` y se generan/actua
 **¿Qué rellenar?** Componentes esenciales (Button, Input, Card, Alert, etc.) y sus variantes.
 
 **Opciones:**
-- ✅ **Tienes componentes en Figma:** Se extraen automáticamente.
+- ✅ **Tienes componentes en Figma:** Proporciona una exportación o usa una integración configurada en el host.
 - ✅ **No tienes nada:** Pide:
-  - `@component-inventory-mapper define patrones obligatorios para [tipo de app: web/mobile/dashboard]`
+  - `@uxdesign-component-inventory-mapper define patrones obligatorios para [tipo de app: web/mobile/dashboard]`
   - Resultado: `patterns.json` con componentes estándar + variantes.
 
 ---
@@ -82,7 +82,7 @@ Estas especificaciones se encuentran en `docs/design-tokens/` y se generan/actua
 **Opciones:**
 - ✅ **Siempre:** Déjalo como está (AA por defecto).
 - ✅ **Si necesitas auditar:** Pide:
-  - `@ux-audit revisa accesibilidad y genera reporte`
+  - Usa la skill `uxdesign-ux-audit` para revisar accesibilidad y generar un reporte
   - Resultado: `accessibility.md` actualizado con hallazgos + recomendaciones.
 
 ---
@@ -106,6 +106,7 @@ Si tu equipo necesita ser muy explícito sobre el rol del Copilot, principios, a
 
 **Ámbitos que NO cubres:**
 - Código, frameworks, implementación técnica
+- Los skills técnicos incluidos son material de referencia para el equipo de implementación; no autorizan a estos agentes UX a modificar código ni a presentar ejemplos como cambios verificados.
 
 ---
 
@@ -242,17 +243,17 @@ Define términos específicos para consistencia:
 ---
 
 - **Figma principal**: [URL]
-  - Si se proporciona el enlace a Figma, la skill `@figma-design-auditor` extrae automáticamente paleta, tipografía, tokens y patrones.
-  - Los archivos se generan/actualizan en `docs/design-tokens/`.
+  - Con un enlace o exportación de Figma, `@uxdesign-figma-design-auditor` puede analizar los datos disponibles. La extracción y sincronización automáticas requieren una integración externa configurada.
+  - Los agentes pueden proponer actualizaciones para `docs/design-tokens/`; confirma los cambios antes de guardarlos.
 
-- **Especificaciones**: Los siguientes archivos se encuentran en `docs/design-tokens/` y las skills los generan/actualizan automáticamente. Solo modifícalos si necesitas un cambio manual.
+- **Especificaciones**: Los siguientes archivos de `docs/design-tokens/` son un baseline editable. Los agentes proponen cambios, no los sincronizan automáticamente.
   - **Paleta de marca**: [`docs/design-tokens/palette.json`](../docs/design-tokens/palette.json)
   - **Tipografía**: [`docs/design-tokens/typography.json`](../docs/design-tokens/typography.json)
   - **Tokens**: [`docs/design-tokens/tokens.json`](../docs/design-tokens/tokens.json)
   - **Patrones obligatorios**: [`docs/design-tokens/patterns.json`](../docs/design-tokens/patterns.json)
   - **Accesibilidad**: [`docs/design-tokens/accessibility.md`](../docs/design-tokens/accessibility.md)
 
-> Si tienes el Figma principal, prioriza mantenerlo actualizado: BoostDesign puede reutilizar y sincronizar la información automáticamente.
+> Si tienes el Figma principal, úsalo como fuente de referencia. La sincronización automática requiere una integración externa configurada.
 
 ---
 

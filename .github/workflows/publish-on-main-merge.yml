@@ -63,6 +63,9 @@ jobs:
       - name: Validate 100 coverage gate
         run: npm run coverage:gate
 
+      - name: Check package contents
+        run: npm pack --dry-run
+
       - name: Run semantic release
         run: npm run release
         env:

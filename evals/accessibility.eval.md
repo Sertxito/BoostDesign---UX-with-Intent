@@ -1,4 +1,4 @@
-# Accessibility Evaluation (WCAG 2.1 AA)
+# Accessibility Evaluation (WCAG 2.2 AA)
 
 ## Purpose
 
@@ -18,7 +18,7 @@ Assess baseline accessibility readiness of generated UX/UI outputs and implement
 - [ ] ARIA roles and labels are specified for interactive patterns.
 - [ ] Error states provide message + recovery action.
 - [ ] States are not represented by color only.
-- [ ] Touch targets target 44x44 minimum.
+- [ ] WCAG 2.2 AA target-size criterion 2.5.8 is met, including applicable exceptions; 44x44 CSS px is the ergonomic recommendation.
 
 ## Scoring
 

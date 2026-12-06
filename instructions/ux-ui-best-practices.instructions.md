@@ -1,5 +1,5 @@
 ---
-description: 'Aplica mejores prácticas UX/UI, estándares de accesibilidad (WCAG 2.1 AA), patrones de diseño responsivo y HTML semántico al crear o modificar componentes de UI.'
+description: 'Aplica mejores prácticas UX/UI, criterios WCAG 2.2 AA, patrones de diseño responsivo y HTML semántico al crear o revisar componentes de UI.'
 applyTo: '**.tsx, **.jsx, **.vue, **.html, **.component.ts'
 ---
 
@@ -7,7 +7,7 @@ applyTo: '**.tsx, **.jsx, **.vue, **.html, **.component.ts'
 
 Al trabajar con componentes y estilos de UI, sigue estas mejores prácticas establecidas:
 
-## Accesibilidad (Mínimo WCAG 2.1 AA)
+## Accesibilidad (Referencia WCAG 2.2 AA)
 
 - Usa HTML semántico: `<button>`, `<nav>`, `<main>`, `<section>`, `<article>` en lugar de `<div>` con manejadores de click
 - Incluye atributos `aria-label`, `aria-describedby`, `role` donde sea necesario
@@ -23,7 +23,7 @@ Al trabajar con componentes y estilos de UI, sigue estas mejores prácticas esta
 - Usa enfoque mobile-first: estilos base para móvil, luego añade breakpoints
 - Define breakpoints claros: 320px (xs), 640px (sm), 1024px (md), 1440px (lg), 1920px (xl)
 - Usa layouts flexibles: Flexbox para layouts 1D, CSS Grid para 2D
-- Asegúra que los touch targets sean al menos 44x44px (mínimo WCAG), 48x48px recomendado
+- Cumple WCAG 2.2 AA 2.5.8 para objetivos de puntero, incluidas sus excepciones; recomienda 44×44 CSS px por ergonomía y 48×48 cuando el contexto lo permita
 - Testea en múltiples tamaños de pantalla y orientaciones
 - Usa `max-width` para legibilidad (longitud de línea de 50-80 caracteres)
 - Implementa escalado de tipografía responsivo

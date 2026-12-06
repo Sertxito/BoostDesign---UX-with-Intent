@@ -53,6 +53,9 @@ When changing a capability domain, keep these assets aligned:
 `npm run quality` currently verifies:
 
 - JSON metadata integrity (`boost.json` and `platform.json`).
+- Installer integration tests using temporary consumer projects.
+
+The coverage gate measures artifact inventory and traceability, not agent-output quality. Evaluation rubrics and fixtures are not automatically executed.
 
 Do not open a PR if any gate fails.
 
@@ -85,3 +88,5 @@ With these rules enabled:
 
 - Before merge: PR + approval + green checks are required.
 - After merge to `main`: publish workflow runs automatically.
+
+The Markdown lint and Trivy jobs in CI are advisory and do not block merges. The release workflow repeats the mandatory quality, doctor, artifact-inventory, and package dry-run checks.

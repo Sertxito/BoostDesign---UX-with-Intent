@@ -609,7 +609,7 @@ button {
 - [BEM Methodology](https://getbem.com/)
 - [SMACSS Architecture](http://smacss.com/)
 - [CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/--*)
-- [WCAG Color Contrast](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
+- [WCAG Color Contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 ## Templates Available
 

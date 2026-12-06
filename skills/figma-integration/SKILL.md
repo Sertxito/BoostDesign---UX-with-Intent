@@ -1,17 +1,17 @@
 ---
 name: 'figma-integration'
-description: 'Integra archivos de diseño Figma con tu codebase. Extrae design tokens, mapea componentes entre diseño y código, y genera especificaciones de diseño y documentación de sincronización.'
+description: 'Guía la revisión de exportaciones Figma y el uso de integraciones externas ya configuradas para alinear design tokens y componentes.'
 ---
 
 # Skill de Integración Figma
 
-Este skill permite una conexión fluida entre los diseños Figma y la implementación de tu codebase.
+Este skill es una guía. BoostDesign no incluye cliente de Figma, código de extracción ni sincronización automática. Usa una integración disponible en el host o pide al usuario que proporcione una exportación.
 
 ## Capacidades
 
-### 1. Extracción de Design Tokens
-- Extrae colores, tipografía y espaciado desde Figma
-- Genera definiciones de tokens (variables CSS, JSON, etc.)
+### 1. Revisión de Design Tokens
+- Revisa colores, tipografía y espaciado de una exportación accesible
+- Propone definiciones de tokens (variables CSS, JSON, etc.)
 - Crea sistemas de temas (soporte modo claro/oscuro)
 - Mapea variables Figma a código
 
@@ -27,23 +27,21 @@ Este skill permite una conexión fluida entre los diseños Figma y la implementa
 - Genera documentación de diseño
 - Resalta inconsistencias
 
-### 4. Configuración de Sync
-- Configura la conexión a la API de Figma
-- Crea workflows de sincronización
-- Genera scripts de integración CI/CD
-- Monitoriza cambios de diseño
+### 4. Plan de sincronización
+- Documenta requisitos para una integración externa
+- Propone workflows de sincronización para que el equipo técnico los implemente
 
 ## Configuración
 
 ### Requisitos Previos
-1. Cuenta Figma con acceso a la API
-2. Personal Access Token (https://www.figma.com/developers/api#access-tokens)
-3. ID o URL del archivo Figma
+1. Exportación accesible o integración Figma configurada en el host
+2. ID o URL del archivo, si la integración lo requiere
+3. No compartas Personal Access Tokens en el chat
 
 ### Configuración
 
 ```bash
-# Set your Figma token (secure storage recommended)
+# Example only: configure credentials in your host's secure secret store, never in chat or committed files.
 export FIGMA_ACCESS_TOKEN="your-token-here"
 export FIGMA_FILE_ID="your-file-id"
 ```
@@ -53,7 +51,7 @@ export FIGMA_FILE_ID="your-file-id"
 ### Extraer Design Tokens
 
 ```javascript
-// Use the Figma API to extract tokens
+// Illustrative pseudocode; extractFigmaTokens is not shipped with BoostDesign.
 const tokens = await extractFigmaTokens({
   fileId: process.env.FIGMA_FILE_ID,
   token: process.env.FIGMA_ACCESS_TOKEN,
@@ -64,6 +62,7 @@ const tokens = await extractFigmaTokens({
 ### Mapear Componentes
 
 ```javascript
+// Illustrative pseudocode; mapFigmaComponents is not shipped with BoostDesign.
 const componentMap = await mapFigmaComponents({
   figmaFile: FIGMA_FILE_ID,
   codebaseRoot: './src',
@@ -74,7 +73,7 @@ const componentMap = await mapFigmaComponents({
 ### Generar Documentación
 
 ```bash
-# Generate design specifications from Figma
+# Project-specific command; it is not included in BoostDesign.
 npm run figma:generate-specs
 ```
 
@@ -88,10 +87,10 @@ npm run figma:generate-specs
 
 ## Puntos de Integración
 
-- **Figma API**: Extrae datos de diseño
+- **Figma API**: Requiere un cliente/integración externo configurado
 - **Herramientas de Design System**: Generación de tokens (Design Tokens, Tokens Studio, etc.)
-- **CI/CD**: Sync automatizado de tokens en cambios de Figma
-- **Generación de Código**: Auto-genera stubs de componentes desde Figma
+- **CI/CD**: El equipo puede implementar sincronización automatizada
+- **Generación de Código**: Fuera del alcance de este skill; la implementación corresponde al equipo técnico
 
 ## Mejores Prácticas
 
